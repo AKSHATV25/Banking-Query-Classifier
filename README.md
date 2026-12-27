@@ -97,3 +97,12 @@ Response for `{"text": "I lost my card, what should I do?"}` (rounded):
 - **There is no "none of these" intent.** Unrelated messages usually get low confidence and are
   flagged, but this has only been spot-checked.
 - English only, one intent per message, and the API has no authentication or rate limiting.
+
+## Licence and credits
+
+The code is under the [MIT licence](LICENSE).
+
+- **Banking77** by PolyAI, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), from
+  [Efficient Intent Detection with Dual Sentence Encoders](https://arxiv.org/abs/2003.04807).
+  `reports/test_errors.csv` quotes queries from its test set, with this model's predictions added.
+- **[DistilBERT](https://huggingface.co/distilbert/distilbert-base-uncased)** base model, Apache 2.0.
