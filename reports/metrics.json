@@ -1,0 +1,122 @@
+{
+  "test_queries": 3080,
+  "baseline": {
+    "accuracy": 0.9090909090909091,
+    "macro_f1": 0.9090176797001372,
+    "cpu_latency_ms": {
+      "p50": 12.459949997719377,
+      "p95": 15.296429992304178
+    }
+  },
+  "distilbert": {
+    "accuracy": 0.9282467532467532,
+    "macro_f1": 0.9282859238161515,
+    "cpu_latency_ms": {
+      "p50": 24.525599990738556,
+      "p95": 32.51067501842042
+    }
+  },
+  "accuracy_gain_95ci": [
+    0.01038961038961039,
+    0.02792207792207792
+  ],
+  "triage": {
+    "threshold": 0.8950849175453186,
+    "coverage": 0.9285714285714286,
+    "accepted_accuracy": 0.9625874125874125
+  },
+  "weakest_intents": [
+    {
+      "intent": "balance_not_updated_after_bank_transfer",
+      "f1": 0.7469879518072289
+    },
+    {
+      "intent": "topping_up_by_card",
+      "f1": 0.8
+    },
+    {
+      "intent": "verify_my_identity",
+      "f1": 0.8333333333333334
+    },
+    {
+      "intent": "declined_transfer",
+      "f1": 0.8405797101449275
+    },
+    {
+      "intent": "why_verify_identity",
+      "f1": 0.8493150684931506
+    },
+    {
+      "intent": "pending_transfer",
+      "f1": 0.8533333333333334
+    },
+    {
+      "intent": "transfer_into_account",
+      "f1": 0.8536585365853658
+    },
+    {
+      "intent": "top_up_reverted",
+      "f1": 0.8536585365853658
+    },
+    {
+      "intent": "exchange_via_app",
+      "f1": 0.8571428571428571
+    },
+    {
+      "intent": "transfer_not_received_by_recipient",
+      "f1": 0.8571428571428571
+    }
+  ],
+  "top_confusions": [
+    {
+      "actual": "why_verify_identity",
+      "predicted": "verify_my_identity",
+      "count": 7
+    },
+    {
+      "actual": "declined_transfer",
+      "predicted": "declined_card_payment",
+      "count": 5
+    },
+    {
+      "actual": "pending_transfer",
+      "predicted": "balance_not_updated_after_bank_transfer",
+      "count": 4
+    },
+    {
+      "actual": "transfer_timing",
+      "predicted": "balance_not_updated_after_bank_transfer",
+      "count": 4
+    },
+    {
+      "actual": "pin_blocked",
+      "predicted": "change_pin",
+      "count": 4
+    },
+    {
+      "actual": "card_arrival",
+      "predicted": "card_delivery_estimate",
+      "count": 4
+    },
+    {
+      "actual": "receiving_money",
+      "predicted": "exchange_via_app",
+      "count": 3
+    },
+    {
+      "actual": "balance_not_updated_after_bank_transfer",
+      "predicted": "transfer_not_received_by_recipient",
+      "count": 3
+    },
+    {
+      "actual": "top_up_reverted",
+      "predicted": "top_up_failed",
+      "count": 3
+    },
+    {
+      "actual": "card_payment_not_recognised",
+      "predicted": "compromised_card",
+      "count": 3
+    }
+  ]
+}

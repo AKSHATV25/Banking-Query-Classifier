@@ -1,0 +1,7 @@
+# Training, evaluation and tests. The API image installs only requirements-serve.txt.
+-r requirements-serve.txt
+scikit-learn==1.7.2
+pandas==3.1.2
+joblib==1.6.0
+httpx==0.29.0
+pytest==9.2.0

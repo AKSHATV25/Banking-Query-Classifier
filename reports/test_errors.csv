@@ -1,0 +1,222 @@
+text,category,predicted,confidence
+Will declined funds I tried to withdraw be returned to me?,wrong_amount_of_cash_received,declined_cash_withdrawal,0.999
+"Hi, i don't know what's going on i've just paid for my top up twice by accident can you help me get a refund please.",top_up_reverted,transaction_charged_twice,0.998
+whats your exchange rate,exchange_charge,exchange_rate,0.998
+Can you tell me if my pop-up went through?,top_up_failed,pending_top_up,0.998
+how long dies it take for transfers to reflect on my balance,transfer_timing,balance_not_updated_after_bank_transfer,0.998
+Where do I find the exchange rate?,exchange_charge,exchange_rate,0.998
+how many transactions can i make with a disposable card,get_disposable_virtual_card,disposable_card_limits,0.998
+My card is just not working at this time.,virtual_card_not_working,card_not_working,0.998
+Can I reactivate my PIN?,pin_blocked,change_pin,0.997
+How do I reset my PIN?,pin_blocked,change_pin,0.997
+Am I able to exchange currencies?,fiat_currency_support,exchange_via_app,0.997
+How can I check the exchange rate applied to my transaction?,card_payment_wrong_exchange_rate,exchange_rate,0.997
+How do I know when my card will arrive?,card_arrival,card_delivery_estimate,0.997
+What can I use a virtual disposable card for?,disposable_card_limits,get_disposable_virtual_card,0.997
+My card is being declined for a purchase. I bought items before and the card worked. Do you know what the problem is?,reverted_card_payment?,declined_card_payment,0.997
+What other methods are there to verify my identity?,why_verify_identity,verify_my_identity,0.997
+Where should my card work?,card_acceptance,card_not_working,0.997
+How do I unblock my card using the app?,card_not_working,pin_blocked,0.997
+What are the fees for top-ups?,top_up_by_bank_transfer_charge,top_up_by_card_charge,0.997
+My transfer is pending.,balance_not_updated_after_bank_transfer,pending_transfer,0.997
+Will there be additional costs of I make a withdrawal from a local ATM of British pounds? I need some cash to feel comfortable on the journey home,wrong_exchange_rate_for_cash_withdrawal,cash_withdrawal_charge,0.996
+The app wouldn't accept my top up.,top_up_reverted,top_up_failed,0.996
+My non-physical card will not work,virtual_card_not_working,card_not_working,0.996
+im not sure what this charge is for,card_payment_fee_charged,direct_debit_payment_not_recognised,0.996
+When will I get my card?,card_arrival,card_delivery_estimate,0.996
+How long does it take for an international transfer into my account?,balance_not_updated_after_bank_transfer,transfer_timing,0.996
+How long does a card delivery take?,card_arrival,card_delivery_estimate,0.995
+Where can I view my PIN?,pin_blocked,get_physical_card,0.995
+Why was I unable to do a transfer?,declined_transfer,failed_transfer,0.995
+"I was double charged, and the second charge is showing as ""pending"". How long will it be before I get my money back once the second charge has been refunded?",pending_card_payment,transaction_charged_twice,0.995
+Why didn`t my topup go through?,top_up_failed,top_up_reverted,0.994
+What countries can I travel to and have access to their currencies?,fiat_currency_support,country_support,0.994
+I am waiting for my card to arrive.,card_delivery_estimate,card_arrival,0.994
+What should I do to get transactions off of my account if I didn't make them?  My card must have been compromised and I need to freeze it asap!,card_payment_not_recognised,compromised_card,0.994
+Why can't I see the top-up amount I just added to my account?,topping_up_by_card,pending_top_up,0.993
+Is there a fee for exchanging cash?,wrong_exchange_rate_for_cash_withdrawal,exchange_charge,0.993
+My funding to my card didn't go through.,top_up_failed,declined_card_payment,0.992
+I would like a temporary virtual card,get_disposable_virtual_card,getting_virtual_card,0.992
+Can you look to make sure the exchange rate is correct,wrong_exchange_rate_for_cash_withdrawal,card_payment_wrong_exchange_rate,0.992
+Do you accept other currencies besides US Dollars?,supported_cards_and_currencies,fiat_currency_support,0.991
+How many virtual cards do I get?,disposable_card_limits,getting_virtual_card,0.991
+My cash withdrawal was partly declined,wrong_amount_of_cash_received,declined_cash_withdrawal,0.991
+Where is my transfer from [country]?,balance_not_updated_after_bank_transfer,transfer_timing,0.99
+When will my transfer be available in my account.,balance_not_updated_after_bank_transfer,transfer_timing,0.99
+Someone has taken my money and I don't know who,direct_debit_payment_not_recognised,cash_withdrawal_not_recognised,0.989
+Where did this fee come from?,extra_charge_on_statement,card_payment_fee_charged,0.989
+Can I get my card expedited?,card_delivery_estimate,card_arrival,0.989
+the conversion value for my card payments is incorrect.,card_payment_wrong_exchange_rate,reverted_card_payment?,0.988
+Why am I being charged more ?,card_payment_wrong_exchange_rate,card_payment_fee_charged,0.988
+WHAT CAN I DO AFTER THE CARD MISSING,activate_my_card,lost_or_stolen_card,0.988
+Someone stole my cards!,lost_or_stolen_phone,lost_or_stolen_card,0.988
+Are there restrictions for my disposable card since it does not seem to be working?,virtual_card_not_working,disposable_card_limits,0.986
+When I try and to buy something using my card it keeps getting declined.,declined_transfer,declined_card_payment,0.985
+My credit card was declined.,declined_card_payment,top_up_failed,0.985
+Can I exchange currencies?,fiat_currency_support,exchange_via_app,0.984
+I transferred some money but I think it has gotten lost somewhere.,balance_not_updated_after_bank_transfer,transfer_not_received_by_recipient,0.983
+"I would like to know why my payment is still pending, can you help?",pending_transfer,pending_card_payment,0.982
+On my last transaction it seem that my top-up was not successful.,top_up_reverted,top_up_failed,0.982
+Is there a way to know when my card will arrive?,card_arrival,card_delivery_estimate,0.982
+Can I change my currency from USD to EUR?,exchange_via_app,fiat_currency_support,0.981
+How do I top up my card?,transfer_into_account,topping_up_by_card,0.979
+"I am traveling to Germany, Will I be able to use my card there?",card_acceptance,country_support,0.977
+I can't transfer money from my account.,declined_transfer,failed_transfer,0.976
+Can I freeze my card right now?,compromised_card,lost_or_stolen_card,0.976
+Where is the money I pushed it's on my mobile app as being withdrawn.,wrong_amount_of_cash_received,cash_withdrawal_not_recognised,0.974
+Is GBP a supported currency?,receiving_money,exchange_via_app,0.974
+What are the available cards?,visa_or_mastercard,order_physical_card,0.973
+Will you reinstate my PIN?,pin_blocked,change_pin,0.968
+do the details of my profile have to match my documents,verify_my_identity,edit_personal_details,0.965
+Good morning. I tried to make a purchase with my credit card last night and again this morning. Both times it was declined. Can you investigate?,declined_transfer,declined_card_payment,0.962
+I need to verify my identity,verify_my_identity,why_verify_identity,0.961
+How can I top-up my card?,top_up_by_cash_or_cheque,topping_up_by_card,0.961
+"Is there a top-up feature, if there isn't a lot of money left?",automatic_top_up,top_up_limits,0.96
+Is there places where I can't withdraw money?,atm_support,declined_cash_withdrawal,0.959
+"There is an incoming payment into my account, but it is deactivated. Will they still be processed?",fiat_currency_support,pending_card_payment,0.958
+How do I change currencies to euros?,fiat_currency_support,exchange_via_app,0.952
+I made an out of country transfer and it hasn't went through yet.,balance_not_updated_after_bank_transfer,transfer_not_received_by_recipient,0.952
+How long can I expect a transfer to pend for?,pending_transfer,transfer_timing,0.946
+I transferred some money but it is yet to arrive.,balance_not_updated_after_bank_transfer,transfer_not_received_by_recipient,0.946
+"How can I fix my card, it got declined twice.",declined_transfer,declined_card_payment,0.946
+How much does it cost in fees to use your card?,order_physical_card,card_payment_fee_charged,0.945
+Where is the transfer I started?,transfer_not_received_by_recipient,balance_not_updated_after_bank_transfer,0.945
+I was charged on my account that shouldn't be there.,direct_debit_payment_not_recognised,card_payment_fee_charged,0.944
+My account was charged for a withdraw I tried to make that was decline.,pending_cash_withdrawal,declined_cash_withdrawal,0.942
+"OMG!  I'm trying to load my card and it wont top up!  I desperately need the money either on my card or in my bank, where is it?",pending_top_up,topping_up_by_card,0.939
+Can you freeze my account?  I just saw there are transactions on my account that I don't recognize.  How can I fix this?,card_payment_not_recognised,compromised_card,0.939
+transaction failed?,transfer_not_received_by_recipient,failed_transfer,0.939
+Will a transfer incur a fee?,top_up_by_bank_transfer_charge,transfer_fee_charged,0.937
+How do I deposit my paycheck to this account?,receiving_money,transfer_into_account,0.937
+Why did my top up not work?,top_up_failed,top_up_reverted,0.936
+Why is my top-up still outstanding?,pending_top_up,top_up_reverted,0.935
+I put money into my account for the minimum balance but the application didn't accept.,top_up_reverted,balance_not_updated_after_cheque_or_cash_deposit,0.934
+Is it a good time to exchange?,exchange_rate,exchange_via_app,0.929
+I was taking out funds and was unable to regain my card.,card_swallowed,declined_cash_withdrawal,0.926
+WTF??? I tried to withdraw some money at a Metro bank on High St. Kensington and without any notice it disappeared in the machine. The bank was already closed so I couldn't do anything. How do I get it back?,card_swallowed,declined_cash_withdrawal,0.926
+Why hasn't my transfer been made?,failed_transfer,transfer_not_received_by_recipient,0.925
+What is the need to verify my identity?,why_verify_identity,verify_my_identity,0.925
+The balance on my account wasn't updated after I made a depost.,balance_not_updated_after_cheque_or_cash_deposit,balance_not_updated_after_bank_transfer,0.924
+Do these virtual cards have any caps on using them?,disposable_card_limits,getting_virtual_card,0.924
+How long do card transactions take to clear?,pending_card_payment,card_not_working,0.915
+How do I locate my card?,card_arrival,order_physical_card,0.914
+How can I create many temporary cards daily?,disposable_card_limits,getting_spare_card,0.911
+"How do I reset my PIN, I can't seem to use my card?",pin_blocked,change_pin,0.908
+There is a transaction from my account that I don't recognize can you trace back the information so I can make sure it's something I did or not?,direct_debit_payment_not_recognised,card_payment_not_recognised,0.905
+Can I link another card to my account?,card_linking,getting_spare_card,0.899
+Is it okay to use a bank card to top up,top_up_by_card_charge,topping_up_by_card,0.897
+Where is the money I topped off with?,pending_top_up,topping_up_by_card,0.895
+How do I do a successful transfer to an account?,beneficiary_not_allowed,transfer_into_account,0.892
+Can you tell me what the transfer policy is?,top_up_by_bank_transfer_charge,transfer_into_account,0.89
+How can someone add money to my account?,topping_up_by_card,transfer_into_account,0.885
+my card was not in the mail again can you advise?,card_delivery_estimate,card_arrival,0.884
+When does the money get transferred to my account,transfer_timing,balance_not_updated_after_bank_transfer,0.883
+"I am seeing a weird payment showing up that I know I did not make, how can I get it cancelled?",direct_debit_payment_not_recognised,reverted_card_payment?,0.878
+What currency's can i exchange for?,exchange_via_app,fiat_currency_support,0.875
+Unknown direct deposit,direct_debit_payment_not_recognised,verify_source_of_funds,0.866
+Someone transferred money to me and it doesn't show,pending_transfer,balance_not_updated_after_bank_transfer,0.864
+When will my funds transfer?,transfer_not_received_by_recipient,pending_transfer,0.831
+Where will I find my card?,order_physical_card,lost_or_stolen_card,0.826
+Trouble transferring transaction contact for help,declined_transfer,transfer_not_received_by_recipient,0.824
+What do I need to do to transfer my paycheck to my account?,receiving_money,transfer_into_account,0.821
+"I don't understand how to top up my account, can you please explain the process?",transfer_into_account,topping_up_by_card,0.821
+I need some help with identity verification.,verify_my_identity,unable_to_verify_identity,0.818
+I won't verify my identity.,why_verify_identity,unable_to_verify_identity,0.812
+What is the transfer fee charge?,transfer_fee_charged,top_up_by_bank_transfer_charge,0.811
+"I really need money from my card today, but my card is getting declined. Please help!!",top_up_failed,declined_card_payment,0.805
+Is it possible to deposit money in GBP?,receiving_money,exchange_via_app,0.804
+how long do money transfers take?,transfer_not_received_by_recipient,balance_not_updated_after_bank_transfer,0.803
+How are currencies exchanged?,exchange_via_app,exchange_rate,0.802
+Is there any way to verify who I am?,verify_my_identity,why_verify_identity,0.79
+Can you help with a transfer to an account,beneficiary_not_allowed,transfer_into_account,0.787
+can I have a non virtual card?,order_physical_card,getting_virtual_card,0.786
+The NFC payment wouldn't work on the bus today. Help?,contactless_not_working,declined_card_payment,0.785
+What is the maximum number of transactions I can make with one card?,disposable_card_limits,getting_spare_card,0.781
+I took out a foreign currency and the exchange rate is wrong.,wrong_exchange_rate_for_cash_withdrawal,card_payment_wrong_exchange_rate,0.778
+"When I got cash, I'm pretty sure there was a glitch that overcharged me.",cash_withdrawal_charge,wrong_exchange_rate_for_cash_withdrawal,0.778
+Am I allowed to use any card to make a payment?,visa_or_mastercard,card_acceptance,0.774
+Why is my transfer not done yet?,pending_transfer,transfer_not_received_by_recipient,0.76
+"I followed the instructions to transfer money using my card, but then the money disappeared and I don't know what happened.",topping_up_by_card,top_up_reverted,0.759
+Why don't I have my transfer?,balance_not_updated_after_bank_transfer,failed_transfer,0.759
+I'm really stuck. I don't know why but my card payment has not gone through.,declined_card_payment,pending_card_payment,0.748
+"My card's frozen, what can I do?",pin_blocked,card_not_working,0.74
+How do I cancel my card? There are charges on my account that I didn't make.,cash_withdrawal_not_recognised,card_payment_not_recognised,0.738
+How long does it take for a transfer?,transfer_timing,balance_not_updated_after_bank_transfer,0.731
+Why did I get a fee?,cash_withdrawal_charge,card_payment_fee_charged,0.73
+how can i top up?,topping_up_by_card,top_up_limits,0.724
+How long do transfer pend for?,pending_transfer,balance_not_updated_after_bank_transfer,0.709
+"I transferred my funds, why did it not go through?",failed_transfer,beneficiary_not_allowed,0.69
+Somebody used my card to make a purchase,card_payment_not_recognised,compromised_card,0.688
+How do I do an international transfer?,transfer_into_account,receiving_money,0.687
+"If I want to exchange currency, will there be extras?",exchange_charge,exchange_via_app,0.68
+When will my transfer go through?,pending_transfer,balance_not_updated_after_bank_transfer,0.672
+Do I have to do an identity check?,why_verify_identity,verify_my_identity,0.666
+how much you charge for exhcange,exchange_charge,top_up_by_bank_transfer_charge,0.655
+I was retrieving money and my card wouldn't remove.,card_swallowed,topping_up_by_card,0.652
+May I receive a different card pin,change_pin,get_physical_card,0.652
+Can I purchase extra non-virtual cards?,getting_spare_card,disposable_card_limits,0.65
+"Ordered awhile back, what is the ETA in the US?",card_delivery_estimate,country_support,0.642
+How do I contact customer support about a transfer?,declined_transfer,transfer_into_account,0.636
+Is it possible for me to get money out in a different currency?,receiving_money,exchange_via_app,0.635
+"I would like to use the bank transfer feature, but I can't find it. Can you please give me the details?",transfer_into_account,balance_not_updated_after_bank_transfer,0.632
+Do I need to verify my identity?,why_verify_identity,verify_my_identity,0.631
+"I transferred money yesterday, but it still isn't available?",pending_transfer,balance_not_updated_after_bank_transfer,0.626
+Do I have to do the identity check?,why_verify_identity,verify_my_identity,0.626
+What happened to my top-up?,top_up_reverted,top_up_failed,0.625
+How do I freeze my account?,compromised_card,edit_personal_details,0.616
+Double check your funds may be declined,declined_transfer,declined_cash_withdrawal,0.612
+What is stopping my money from transferring?,failed_transfer,beneficiary_not_allowed,0.601
+How long can an EU transfer take?,pending_transfer,transfer_timing,0.601
+I would like to refill my account using SWIFT.,top_up_by_bank_transfer_charge,top_up_by_cash_or_cheque,0.599
+How long until my transfer will be available to me,balance_not_updated_after_bank_transfer,pending_transfer,0.598
+how come i can't find anywhere to load using cash,top_up_by_cash_or_cheque,cash_withdrawal_charge,0.597
+How long until my transfer goes through?,transfer_timing,balance_not_updated_after_bank_transfer,0.596
+How would I use my money in a different country?,exchange_via_app,receiving_money,0.582
+Can I get a copy of the card by email?,getting_virtual_card,card_linking,0.581
+Do I have to verify my identity?,why_verify_identity,verify_my_identity,0.578
+"I am a new customer, and I happened to look at my app and there is a charge I am not familiar with.  Could you tell me why the extra charge is there?",extra_charge_on_statement,card_payment_fee_charged,0.578
+What do i need to verify my id?,unable_to_verify_identity,verify_my_identity,0.574
+A wrong exchange rate was applied to a transaction made abroad.,wrong_exchange_rate_for_cash_withdrawal,card_payment_wrong_exchange_rate,0.568
+Someone stopped my payment,reverted_card_payment?,card_payment_not_recognised,0.567
+My card is being declined online. Could you tell me what might be broken or wrong with the account?,declined_transfer,card_not_working,0.564
+"I'm out of money, can I add money with my bank?",transfer_into_account,top_up_by_cash_or_cheque,0.563
+Why would my topup not go through?,top_up_failed,top_up_reverted,0.561
+Why is my debit card being declined when I have money?,declined_card_payment,direct_debit_payment_not_recognised,0.558
+Do you offer additional currency options?,fiat_currency_support,supported_cards_and_currencies,0.55
+someone stole my money,direct_debit_payment_not_recognised,cash_withdrawal_not_recognised,0.529
+Is a copy of the police report necessary for completing the report process?,lost_or_stolen_card,verify_my_identity,0.528
+How do I freeze my card using the app?,compromised_card,lost_or_stolen_card,0.526
+The card got declined twice when I tried to use it to buy something online yesterday.,declined_transfer,declined_card_payment,0.521
+Do I really need to verify my identity?,why_verify_identity,verify_my_identity,0.519
+"I was attempting to purchase a golf club off eBay yesterday, but my credit card was declined. I tried multiple times, and again this morning. Can you check into my card please?",declined_transfer,declined_card_payment,0.518
+What can I pay with? Does cash work?,top_up_by_cash_or_cheque,cash_withdrawal_charge,0.515
+How come you need to know my identity?,why_verify_identity,transfer_not_received_by_recipient,0.513
+What major card payments are accepted?,visa_or_mastercard,card_acceptance,0.51
+The app will not let me into my account.,unable_to_verify_identity,terminate_account,0.5
+What are your policies for card transfers?,failed_transfer,card_acceptance,0.499
+The exchange rate seems off on this transaction,card_payment_wrong_exchange_rate,wrong_exchange_rate_for_cash_withdrawal,0.498
+"Someone stole my wallet earlier today, not sure exactly when, probably on Piccadilly circus. Can you check if there were any attempts to use the card and obviously block it?",lost_or_stolen_card,pin_blocked,0.496
+I don't want the transaction to go through now,cancel_transfer,transfer_not_received_by_recipient,0.495
+I lost my wallet today with all my credit cards. Will you please block the card and send a replacement?,lost_or_stolen_card,compromised_card,0.49
+I had a payment that I made and it's been some amount of time and would like to know when it's suppose to go though.,pending_card_payment,direct_debit_payment_not_recognised,0.478
+I have paid money into my account but it doesn't show.,balance_not_updated_after_cheque_or_cash_deposit,reverted_card_payment?,0.478
+I want to go back on what I did this morning,cancel_transfer,lost_or_stolen_phone,0.476
+"I am missing some funds from my account - I tried to transfer them using my credit card number, and it disappeared.",topping_up_by_card,top_up_reverted,0.473
+"When getting my ID checked, what are the steps involved?",verify_my_identity,unable_to_verify_identity,0.427
+Can friends add to my account,topping_up_by_card,edit_personal_details,0.42
+Can I space out how often money is transferred along my travels?,automatic_top_up,exchange_rate,0.418
+Can I change the amount I made on a payment that I made to the payment is correct.,cancel_transfer,reverted_card_payment?,0.408
+Where can I find your locations?,country_support,order_physical_card,0.407
+What stores will take my credit card as payment?,card_acceptance,supported_cards_and_currencies,0.4
+Should i reinstall the payment app?,contactless_not_working,pending_card_payment,0.396
+I was charged for something I didn't expect,transfer_fee_charged,card_payment_fee_charged,0.393
+Where's the money that got charged to my card? It's not showing up in my account balance,topping_up_by_card,transfer_fee_charged,0.39
+I want this amount reversed out of my account.,request_refund,top_up_reverted,0.383
+Is a non-electronic card available as well,order_physical_card,getting_virtual_card,0.38
+I think my child used my card while I wasn't home.,compromised_card,age_limit,0.37
+I want to order another crad,getting_spare_card,order_physical_card,0.331
+Can I top up using my car?,topping_up_by_card,top_up_by_cash_or_cheque,0.326
+Can i get a throw away card,get_disposable_virtual_card,order_physical_card,0.301
+I cannot find my credit card.,lost_or_stolen_card,topping_up_by_card,0.288
+why did the app refuse to make an approved payment,reverted_card_payment?,pending_card_payment,0.285
+what is required documents for new card process ?,contactless_not_working,activate_my_card,0.281

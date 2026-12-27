@@ -1,0 +1,4 @@
+*
+!requirements-serve.txt
+!intent_classifier/*.py
+!artifacts/distilbert
