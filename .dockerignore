@@ -1,4 +1,5 @@
 *
 !requirements-serve.txt
 !intent_classifier/*.py
+!intent_classifier/static
 !artifacts/distilbert

@@ -6,6 +6,8 @@ flagged for a person to review.
 
 DistilBERT fine-tuned in PyTorch, served with FastAPI and packaged with Docker.
 
+![Web page classifying "I lost my card, what should I do?" as Lost or stolen card, 99.6% confident](docs/screenshot.png)
+
 ## Results
 
 Measured on the 3,080 queries of the official [Banking77](https://github.com/PolyAI-LDN/task-specific-datasets)
@@ -50,14 +52,14 @@ python -m intent_classifier.train       # fine-tune DistilBERT
 python -m intent_classifier.evaluate    # write reports/metrics.json and test_errors.csv
 pytest
 
-uvicorn intent_classifier.api:app       # then open http://127.0.0.1:8000/docs
+uvicorn intent_classifier.api:app       # then open http://127.0.0.1:8000
 ```
 
 With Docker, after training (the model is copied into the image):
 
 ```powershell
 docker build -t banking-query-classifier .
-docker run --rm -p 8000:8000 banking-query-classifier
+docker run --rm -p 8000:8000 banking-query-classifier   # then open http://127.0.0.1:8000
 ```
 
 The image uses CPU-only PyTorch, runs as a non-root user and needs no internet access once built.
@@ -69,6 +71,8 @@ request in a median of 27 ms on the same laptop. The image is 614 MB compressed,
 
 | Endpoint | Purpose |
 |---|---|
+| `GET /` | Web page for trying the model |
+| `GET /docs` | Interactive API documentation |
 | `POST /predict` | Classify one message: `{"text": "..."}` |
 | `POST /predict/batch` | Classify up to 64: `{"texts": ["...", "..."]}` |
 | `GET /health` | Health check |

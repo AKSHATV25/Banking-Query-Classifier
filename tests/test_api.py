@@ -35,6 +35,13 @@ def test_health(client):
     assert client.get("/health").json() == {"status": "ok", "intents": 4}
 
 
+def test_web_page(client):
+    response = client.get("/")
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/html")
+    assert "Banking Query Classifier" in response.text
+
+
 def test_predict(client):
     response = client.post("/predict", json={"text": "I lost my card"})
     assert response.status_code == 200

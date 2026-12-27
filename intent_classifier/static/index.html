@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banking Query Classifier</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #eef2f1; --card: #ffffff; --ink: #12261f; --muted: #55675f; --line: #cfd9d5;
+    --accent: #0b6b4f; --on-accent: #ffffff; --track: #e1e9e6;
+    --ok-bg: #dcf1e7; --ok-ink: #0a5740; --review-bg: #fdebc8; --review-ink: #734600; --error: #a3231b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1714; --card: #17231f; --ink: #e8f0ed; --muted: #9db0a8; --line: #2e3f39;
+      --accent: #4cc79c; --on-accent: #08241a; --track: #24342e;
+      --ok-bg: #143b2d; --ok-ink: #8fe3c2; --review-bg: #41300f; --review-ink: #f7cf85; --error: #ff9c92;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 40px 16px; }
+  h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+  p { margin: 0; }
+  .muted { color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-top: 20px; }
+  label { display: block; font-weight: 600; margin-bottom: 8px; }
+  textarea { width: 100%; min-height: 88px; padding: 12px; resize: vertical; font: inherit; color: inherit;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+  button { font: inherit; cursor: pointer; border-radius: 8px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  #submit { margin-top: 12px; padding: 10px 20px; font-weight: 600; border: 0; background: var(--accent); color: var(--on-accent); }
+  #submit:disabled { opacity: .6; cursor: progress; }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; align-items: center; font-size: .9rem; }
+  .examples button { padding: 6px 12px; background: none; color: inherit; border: 1px solid var(--line); text-align: left; }
+  .examples button:hover { border-color: var(--accent); }
+  .status { display: inline-block; padding: 4px 12px; border-radius: 6px; font-size: .9rem; font-weight: 600; background: var(--ok-bg); color: var(--ok-ink); }
+  .status.review { background: var(--review-bg); color: var(--review-ink); }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin: 12px 0 4px; overflow-wrap: anywhere; }
+  ol { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; }
+  .row { display: flex; justify-content: space-between; gap: 16px; }
+  .row span:last-child { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .track { height: 8px; margin-top: 4px; border-radius: 4px; background: var(--track); overflow: hidden; }
+  .bar { height: 100%; background: var(--accent); }
+  #error { color: var(--error); margin-top: 12px; }
+  footer { margin-top: 24px; font-size: .9rem; }
+  a { color: var(--accent); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Banking Query Classifier</h1>
+  <p class="muted">Type a customer's message to see which of 77 banking topics it is about.</p>
+
+  <form class="card" id="form">
+    <label for="text">Customer message</label>
+    <textarea id="text" maxlength="1000" required placeholder="My refund still has not arrived"></textarea>
+    <button id="submit">Classify message</button>
+    <p id="error" role="alert" hidden></p>
+    <div class="examples" id="examples"><span class="muted">Try:</span></div>
+  </form>
+
+  <section class="card" id="result" aria-live="polite" hidden>
+    <span class="status" id="status"></span>
+    <h2 id="intent"></h2>
+    <p class="muted" id="explanation"></p>
+    <ol id="scores" aria-label="Top three matches"></ol>
+  </section>
+
+  <footer class="muted">Fine-tuned DistilBERT, 92.8% accurate on the Banking77 test set. <a href="/docs">API documentation</a></footer>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const EXAMPLES = [
+    "I lost my card, what should I do?",
+    "I was charged twice for the same payment",
+    "Why is my transfer still pending?",
+    "What is the weather in Delhi today?",
+  ];
+
+  const readable = (intent) => {
+    const words = intent.replaceAll("_", " ").replace(/\b(pin|atm)\b/gi, (w) => w.toUpperCase());
+    return words[0].toUpperCase() + words.slice(1);
+  };
+  const percent = (value) => (value * 100).toFixed(1) + "%";
+
+  function element(tag, className, text = "") {
+    const node = document.createElement(tag);
+    node.className = className;
+    node.textContent = text;
+    return node;
+  }
+
+  function show(prediction) {
+    const review = prediction.needs_review;
+    $("status").textContent = review ? "Send to a person" : "Handle automatically";
+    $("status").classList.toggle("review", review);
+    $("intent").textContent = review ? "Not sure about this one" : readable(prediction.intent);
+    $("explanation").textContent = review
+      ? "The model's confidence is too low to act on. These are its best guesses."
+      : `The model is ${percent(prediction.confidence)} confident.`;
+    $("scores").replaceChildren(...prediction.top_intents.map(({ intent, confidence }) => {
+      const item = element("li", "");
+      const row = element("div", "row");
+      row.append(element("span", "", readable(intent)), element("span", "", percent(confidence)));
+      const track = element("div", "track");
+      const bar = element("div", "bar");
+      bar.style.width = percent(confidence);
+      track.append(bar);
+      item.append(row, track);
+      return item;
+    }));
+    $("result").hidden = false;
+  }
+
+  function fail(message) {
+    $("error").textContent = message;
+    $("error").hidden = false;
+    $("result").hidden = true;
+  }
+
+  $("form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if ($("submit").disabled) return;
+    const text = $("text").value.trim();
+    $("error").hidden = true;
+    if (!text) return fail("Type a message first.");
+    $("submit").disabled = true;
+    try {
+      const response = await fetch("/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text }),
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      show(await response.json());
+    } catch (error) {
+      console.error(error);
+      fail("Could not classify the message. Check that the app is still running, then try again.");
+    } finally {
+      $("submit").disabled = false;
+    }
+  });
+
+  // Enter sends; Shift+Enter adds a line. isComposing: don't send mid-way through IME input.
+  $("text").addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      $("form").requestSubmit();
+    }
+  });
+
+  for (const example of EXAMPLES) {
+    const button = element("button", "", example);
+    button.type = "button";
+    button.addEventListener("click", () => {
+      $("text").value = example;
+      $("form").requestSubmit();
+    });
+    $("examples").append(button);
+  }
+</script>
+</body>
+</html>

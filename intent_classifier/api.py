@@ -6,10 +6,13 @@ from pathlib import Path
 from typing import Annotated
 
 from fastapi import FastAPI, Request
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field, StringConstraints
 
 from .config import MODEL_DIR
 from .predictor import IntentPredictor
+
+INDEX_PAGE = Path(__file__).parent / "static" / "index.html"
 
 Query = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1000)]
 
@@ -40,6 +43,11 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Banking Query Intent Classifier", version="1.0.0", lifespan=lifespan)
+
+
+@app.get("/", include_in_schema=False)
+def index() -> FileResponse:
+    return FileResponse(INDEX_PAGE)
 
 
 @app.get("/health")
